@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Submit New Grievance</h4>
+                <a href="{{ url_for('citizen.dashboard') }}" class="btn btn-sm btn-outline-secondary">Back to Dashboard</a>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('citizen.submit') }}" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Category / Issue Type</label>
+                            <select class="form-select" name="category_id" required>
+                                <option value="">-- Select Category --</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.category_id }}">{{ category.category_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Concerned Department (if known)</label>
+                            <select class="form-select" name="department_id" required>
+                                <option value="">-- Select Department --</option>
+                                {% for dept in departments %}
+                                    <option value="{{ dept.department_id }}">{{ dept.department_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Grievance Title</label>
+                            <input type="text" class="form-control" name="title" placeholder="Brief summary of issue" required>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Detailed Description</label>
+                            <textarea class="form-control" name="description" rows="5" placeholder="Provide all necessary details..." required></textarea>
+                        </div>
+                        
+                        <h5 class="mt-4 mb-3 border-bottom pb-2">Location Details</h5>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Location text (Landmark, Street, etc.)</label>
+                            <input type="text" class="form-control" name="location_text" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" name="city" value="{{ current_user.city }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">State</label>
+                            <input type="text" class="form-control" name="state" value="{{ current_user.state }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" class="form-control" name="pincode" value="{{ current_user.pincode }}" required>
+                        </div>
+
+                        <h5 class="mt-4 mb-3 border-bottom pb-2">Additional Information</h5>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" name="priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Upload Proof (Image/PDF)</label>
+                            <input type="file" class="form-control" name="proof" accept="image/*,.pdf">
+                            <small class="text-muted">Max size: 16MB</small>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mt-4 py-2 fw-bold">Submit Grievance</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

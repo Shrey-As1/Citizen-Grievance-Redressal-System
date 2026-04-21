@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 text-start">
+            <h1 class="display-4 fw-bold mb-4">Empowering Citizens through Digital Redressal</h1>
+            <p class="lead mb-4">A transparent and efficient platform for citizens to voice their grievances and track resolution in real-time. Driven by advanced data analytics to ensure timely action.</p>
+            <div class="d-flex gap-3">
+                <a href="{{ url_for('auth.citizen_register') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
+                <a href="{{ url_for('auth.citizen_login') }}" class="btn btn-outline-secondary btn-lg px-4">Check Status</a>
+            </div>
+        </div>
+        <div class="col-lg-6 mt-5 mt-lg-0">
+            <div class="card shadow-lg border-0 p-4 bg-primary text-white">
+                <h3>Submit your complaint in 3 easy steps</h3>
+                <div class="mt-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-white text-primary rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">1</div>
+                        <span>Register & Verify with OTP</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-white text-primary rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">2</div>
+                        <span>Submit Grievance with Details</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white text-primary rounded-circle p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">3</div>
+                        <span>Track & Provide Feedback</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">System Features</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                    <h4>Real-time Tracking</h4>
+                    <p>Track your complaint status from submission to resolution with a detailed timeline.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                    <h4>Data Driven</h4>
+                    <p>Advanced analytics dashboard for officers and admins to monitor performance and SLA compliance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                    <h4>OTP Verification</h4>
+                    <p>Secure authentication system with role-based access control and OTP validation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center mb-5 pb-5 pt-3">
+    <div class="col-md-6">
+        <h1 class="display-4 fw-bold text-primary mb-3">Citizen Grievance Redressal System</h1>
+        <p class="lead text-muted mb-4">A unified platform for citizens to report, track, and resolve structural, resource, and administrative issues seamlessly.</p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('citizen.register') }}" class="btn btn-primary btn-lg me-2 px-4 shadow-sm">Register Complaint</a>
+            <a href="{{ url_for('citizen.login') }}" class="btn btn-outline-secondary btn-lg px-4 bg-white shadow-sm">Login</a>
+        {% else %}
+            <a href="{{ url_for('citizen.dashboard') }}" class="btn btn-primary btn-lg me-2 px-4 shadow-sm">Go to Dashboard</a>
+        {% endif %}
+    </div>
+    <div class="col-md-6 text-center text-md-end">
+        <!-- Using a placeholder image icon or illustration concept -->
+        <div class="p-5 bg-white rounded-circle shadow d-inline-block" style="width: 350px; height: 350px;">
+            <i class="fas fa-city text-primary" style="font-size: 150px; margin-top: 50px;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <i class="fas fa-file-signature text-primary mb-3" style="font-size: 40px;"></i>
+            <h4>1. Lodge Grievance</h4>
+            <p class="text-muted">Register your complaint with details and evidence securely.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <i class="fas fa-search-location text-primary mb-3" style="font-size: 40px;"></i>
+            <h4>2. Track Progress</h4>
+            <p class="text-muted">Monitor the exact status and location of your complaint resolution.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-4">
+            <i class="fas fa-check-circle text-primary mb-3" style="font-size: 40px;"></i>
+            <h4>3. Get Resolved</h4>
+            <p class="text-muted">Receive prompt action from government officers and provide feedback.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

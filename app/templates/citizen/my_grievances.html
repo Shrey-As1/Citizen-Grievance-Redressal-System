@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">My Grievances</h2>
+        <a href="{{ url_for('citizen.submit_grievance') }}" class="btn btn-primary">New Grievance</a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-3">Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th class="text-end pe-3">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for g in grievances %}
+                        <tr>
+                            <td class="ps-3 fw-bold">{{ g.ticket_id }}</td>
+                            <td>{{ g.title }}</td>
+                            <td>{{ g.category.name }}</td>
+                            <td>
+                                <span class="badge rounded-pill 
+                                    {% if g.status == 'Submitted' %}bg-info
+                                    {% elif g.status == 'Resolved' %}bg-success
+                                    {% elif g.status == 'In Progress' %}bg-warning
+                                    {% elif g.status == 'Assigned' %}bg-primary
+                                    {% else %}bg-secondary{% endif %}">
+                                    {{ g.status }}
+                                </span>
+                            </td>
+                            <td>{{ g.submitted_at.strftime('%d %b %Y, %H:%M') }}</td>
+                            <td class="text-end pe-3">
+                                <a href="{{ url_for('citizen.grievance_details', id=g.id) }}" class="btn btn-sm btn-outline-primary">View Timeline</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <p class="text-muted">You haven't submitted any grievances yet.</p>
+                                <a href="{{ url_for('citizen.submit_grievance') }}" class="btn btn-primary">Submit Now</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

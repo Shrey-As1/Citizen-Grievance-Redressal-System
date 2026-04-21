@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4">Admin Profile</h3>
+                    <div class="mb-4 text-center">
+                        <div class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user-shield fa-3x"></i>
+                        </div>
+                        <h4>{{ current_user.name }}</h4>
+                        <span class="badge bg-dark">System Administrator</span>
+                    </div>
+
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Admin Email</span>
+                            <span class="fw-bold">{{ current_user.email }}</span>
+                        </div>
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Access Level</span>
+                            <span class="badge bg-danger">Full Superadmin</span>
+                        </div>
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Last Login</span>
+                            <span class="fw-bold">Today, 10:45 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-dark w-100">Manage System Logs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

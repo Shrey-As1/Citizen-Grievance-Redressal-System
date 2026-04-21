@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <h4 class="fw-bold">{{ grievance.ticket_id }}</h4>
+                        <span class="badge bg-primary">{{ grievance.status }}</span>
+                    </div>
+                    <h5 class="mb-3">{{ grievance.title }}</h5>
+                    <p class="text-muted">{{ grievance.description }}</p>
+                    
+                    <hr>
+                    
+                    <div class="row small text-muted">
+                        <div class="col-6 mb-2"><strong>Citizen:</strong> {{ grievance.citizen.name }}</div>
+                        <div class="col-6 mb-2"><strong>Phone:</strong> {{ grievance.citizen.phone }}</div>
+                        <div class="col-6"><strong>Location:</strong> {{ grievance.city }}, {{ grievance.state }}</div>
+                        <div class="col-6"><strong>Category:</strong> {{ grievance.category.name }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Timeline & History</h5>
+                </div>
+                <div class="card-body">
+                    {% for h in history %}
+                    <div class="mb-3 pb-3 border-bottom last-child-no-border">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="mb-1 fw-bold">{{ h.new_status }}</h6>
+                            <small class="text-muted">{{ h.changed_at.strftime('%d %b %Y, %H:%M') }}</small>
+                        </div>
+                        <p class="small text-muted mb-0">{{ h.remarks }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Action & Remarks</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Update Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="Under Review" {% if grievance.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                                <option value="In Progress" {% if grievance.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                <option value="Resolved" {% if grievance.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                <option value="Escalated" {% if grievance.status == 'Escalated' %}selected{% endif %}>Escalated</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Internal Remarks / Notes</label>
+                            <textarea name="remarks" class="form-control" rows="4" placeholder="Enter details about progress or resolution..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Update Grievance</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

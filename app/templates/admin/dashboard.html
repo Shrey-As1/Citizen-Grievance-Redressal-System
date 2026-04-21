@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2 class="fw-bold">Admin Dashboard</h2>
+            <p class="text-muted">Global system overview and monitoring</p>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary text-white mb-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small text-white-50 text-uppercase fw-bold">Total Grievances</div>
+                            <div class="h3 fw-bold">{{ stats.total_grievances }}</div>
+                        </div>
+                        <i class="fas fa-file-contract fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white mb-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small text-white-50 text-uppercase fw-bold">Pending/Open</div>
+                            <div class="h3 fw-bold">{{ stats.open_grievances }}</div>
+                        </div>
+                        <i class="fas fa-clock fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success text-white mb-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small text-white-50 text-uppercase fw-bold">Resolved</div>
+                            <div class="h3 fw-bold">{{ stats.resolved_grievances }}</div>
+                        </div>
+                        <i class="fas fa-check-double fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-info text-white mb-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small text-white-50 text-uppercase fw-bold">Active Officers</div>
+                            <div class="h3 fw-bold">{{ stats.total_officers }}</div>
+                        </div>
+                        <i class="fas fa-users-cog fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Quick Management</h5>
+                    <a href="{{ url_for('admin.export_csv') }}" class="btn btn-sm btn-success">
+                        <i class="fas fa-file-csv me-1"></i> Export Data
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="{{ url_for('admin.departments') }}" class="list-group-item list-group-item-action py-3 px-0 border-0">
+                            <i class="fas fa-building text-primary me-2"></i> Manage Departments
+                        </a>
+                        <a href="{{ url_for('admin.officers') }}" class="list-group-item list-group-item-action py-3 px-0 border-0">
+                            <i class="fas fa-user-tie text-success me-2"></i> Manage Officers
+                        </a>
+                        <a href="{{ url_for('analytics.reports_page') }}" class="list-group-item list-group-item-action py-3 px-0 border-0">
+                            <i class="fas fa-chart-bar text-info me-2"></i> Detailed Analytics
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action py-3 px-0 border-0">
+                            <i class="fas fa-cog text-secondary me-2"></i> System Settings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Latest Grievances</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-3">Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for g in recent_grievances %}
+                                <tr>
+                                    <td class="ps-3 fw-bold small text-primary">{{ g.ticket_id }}</td>
+                                    <td>{{ g.title[:30] }}...</td>
+                                    <td>{{ g.department.name if g.department else 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge rounded-pill 
+                                            {% if g.status == 'Submitted' %}bg-info
+                                            {% elif g.status == 'Resolved' %}bg-success
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ g.status }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <a href="{{ url_for('admin.assign_grievance', id=g.id) }}" class="btn btn-sm btn-outline-primary">Manage</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Grievance Details: {{ grievance.grievance_id }}</h5>
+                <span class="badge bg-primary">{{ grievance.status }}</span>
+            </div>
+            <div class="card-body">
+                <h4 class="card-title">{{ grievance.title }}</h4>
+                <p class="text-muted small">Submitted on: {{ grievance.submitted_at.strftime('%d %b %Y %H:%M') }}</p>
+                <hr>
+                
+                <h6 class="fw-bold">Description:</h6>
+                <p>{{ grievance.description }}</p>
+                
+                <div class="row bg-light p-3 rounded mt-4">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Category:</strong> {{ grievance.category.category_name }}</p>
+                        <p class="mb-1"><strong>Department:</strong> {{ grievance.department.department_name }}</p>
+                        <p class="mb-1"><strong>Priority:</strong> {{ grievance.priority }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Location:</strong> {{ grievance.location_text }}</p>
+                        <p class="mb-1"><strong>City/State:</strong> {{ grievance.city }}, {{ grievance.state }}</p>
+                        <p class="mb-1"><strong>Pincode:</strong> {{ grievance.pincode }}</p>
+                    </div>
+                </div>
+
+                {% if attachments %}
+                <h6 class="fw-bold mt-4">Attachments:</h6>
+                <ul class="list-group list-group-flush mb-4">
+                    {% for file in attachments %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ file.file_name }}
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                
+                {% if grievance.status == 'Resolved' %}
+                <div class="alert alert-success mt-4">
+                    <h5>Grievance Resolved</h5>
+                    <p>This grievance was resolved on {{ grievance.resolved_at.strftime('%d %b %Y') if grievance.resolved_at else 'N/A' }}. 
+                    If you are unsatisfied with the resolution, you may reopen it.</p>
+                    
+                    <form action="{{ url_for('citizen.reopen', grievance_id=grievance.grievance_id) }}" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-warning btn-sm" onclick="return confirm('Are you sure you want to reopen this grievance?');">Reopen Grievance</button>
+                    </form>
+                </div>
+                {% endif %}
+                
+                {% if grievance.status in ['Resolved', 'Closed'] and not feedback %}
+                <div class="card mt-4 border-info">
+                    <div class="card-header bg-info text-dark fw-bold">Provide Feedback</div>
+                    <div class="card-body">
+                        <form action="{{ url_for('citizen.feedback', grievance_id=grievance.grievance_id) }}" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Rate Resolution (1-5)</label>
+                                <select class="form-select w-25" name="rating" required>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Good</option>
+                                    <option value="3">3 - Average</option>
+                                    <option value="2">2 - Poor</option>
+                                    <option value="1">1 - Very Poor</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Feedback Comments</label>
+                                <textarea name="feedback_text" class="form-control" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+                {% elif feedback %}
+                <div class="alert alert-secondary mt-4">
+                    <h6 class="fw-bold">Your Feedback:</h6>
+                    <p class="mb-1">Rating: {{ feedback.rating }} / 5</p>
+                    <p class="mb-0">"{{ feedback.feedback_text }}"</p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header fw-bold bg-white">
+                <i class="fas fa-history text-muted"></i> Activity Timeline
+            </div>
+            <div class="card-body p-4">
+                <ul class="timeline">
+                    {% for event in history %}
+                    <li class="timeline-item">
+                        <div class="timeline-date">{{ event.changed_at.strftime('%d %b %Y, %H:%M') }}</div>
+                        <div class="timeline-content border">
+                            <div class="fw-bold text-primary">{{ event.new_status }}</div>
+                            {% if event.remarks %}
+                                <small class="text-muted d-block mt-1">{{ event.remarks }}</small>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header fw-bold bg-white">
+                <i class="fas fa-comments text-muted"></i> Comments & Updates
+            </div>
+            <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                {% if comments %}
+                    {% for comment in comments %}
+                        <div class="mb-3 p-2 border-bottom">
+                            <div class="d-flex justify-content-between">
+                                <strong class="small">{{ comment.user.name }} ({{ comment.user.role.capitalize() }})</strong>
+                                <small class="text-muted">{{ comment.created_at.strftime('%d %b') }}</small>
+                            </div>
+                            <p class="mb-0 small mt-1">{{ comment.comment_text }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted small mb-0 text-center">No comments yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

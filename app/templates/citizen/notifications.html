@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="fw-bold mb-4">Notifications</h2>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="list-group list-group-flush">
+                {% for n in notifications %}
+                <div class="list-group-item p-4 {% if not n.is_read %}bg-light border-start border-primary border-4{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="mb-0 fw-bold">{{ n.message }}</h6>
+                        <small class="text-muted">{{ n.created_at.strftime('%d %b, %H:%M') }}</small>
+                    </div>
+                    {% if n.grievance_id %}
+                    <a href="{{ url_for('citizen.grievance_details', id=n.grievance_id) }}" class="small text-primary text-decoration-none">View Grievance</a>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="p-5 text-center text-muted">
+                    <i class="fas fa-bell-slash fa-3x mb-3"></i>
+                    <p>No notifications yet.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

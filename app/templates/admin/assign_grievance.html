@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Assign Grievance to Officer</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <label class="text-muted small d-block">Ticket ID</label>
+                        <h6 class="fw-bold">{{ grievance.ticket_id }}</h6>
+                        <label class="text-muted small d-block mt-2">Subject</label>
+                        <p>{{ grievance.title }}</p>
+                    </div>
+
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label">Select Officer</label>
+                            <select name="officer_id" class="form-select" required>
+                                <option value="" disabled selected>Choose an officer...</option>
+                                {% for o in officers %}
+                                <option value="{{ o.id }}">{{ o.user.name }} ({{ o.department.name }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">Assign Now</button>
+                            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

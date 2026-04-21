@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4">My Profile</h3>
+                    <div class="mb-4 text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user fa-3x"></i>
+                        </div>
+                        <h4>{{ current_user.name }}</h4>
+                        <span class="badge bg-info text-dark">Citizen</span>
+                    </div>
+
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Email</span>
+                            <span class="fw-bold">{{ current_user.email }}</span>
+                        </div>
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Phone</span>
+                            <span class="fw-bold">{{ current_user.phone }}</span>
+                        </div>
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Address</span>
+                            <span class="fw-bold">{{ current_user.address or 'Not provided' }}</span>
+                        </div>
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span class="text-muted">Verification Status</span>
+                            <span class="badge bg-success">Verified</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-outline-primary w-100 mb-2">Edit Profile</button>
+                        <button class="btn btn-outline-secondary w-100">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

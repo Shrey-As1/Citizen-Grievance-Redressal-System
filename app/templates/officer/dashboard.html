@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h2 class="fw-bold">Officer Dashboard</h2>
+            <p class="text-muted">Portal for {{ current_user.name }} ({{ current_user.officer_profile.department.name }})</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-white p-3 border-start border-primary border-4">
+                <h6 class="text-muted mb-1">New Assignments</h6>
+                <h3 class="mb-0 fw-bold">{{ stats.assigned }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-white p-3 border-start border-warning border-4">
+                <h6 class="text-muted mb-1">In Progress</h6>
+                <h3 class="mb-0 fw-bold">{{ stats.in_progress }}</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-white p-3 border-start border-success border-4">
+                <h6 class="text-muted mb-1">Resolved (Total)</h6>
+                <h3 class="mb-0 fw-bold">{{ stats.resolved }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">My Grievances</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-3">ID</th>
+                            <th>Title</th>
+                            <th>Citizen</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th class="text-end pe-3">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for g in grievances %}
+                        <tr>
+                            <td class="ps-3 fw-bold small">{{ g.ticket_id }}</td>
+                            <td>{{ g.title[:40] }}...</td>
+                            <td>{{ g.citizen.name }}</td>
+                            <td>
+                                <select class="form-select form-select-sm status-dropdown" data-id="{{ g.id }}" style="width: auto;">
+                                    <option value="Assigned" {% if g.status == 'Assigned' %}selected{% endif %}>Assigned</option>
+                                    <option value="Under Review" {% if g.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+                                    <option value="In Progress" {% if g.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Resolved" {% if g.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                            </td>
+                            <td>{{ g.submitted_at.strftime('%d %b %Y') }}</td>
+                            <td class="text-end pe-3">
+                                <a href="{{ url_for('officer.grievance_detail', id=g.id) }}" class="btn btn-sm btn-primary">Update</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">No grievances assigned to you yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
